@@ -23,6 +23,10 @@ jobs:
       - name: Checkout fork
         uses: actions/checkout@08c6903cd8c0fde910a37f88322edcfb5dd907a8 # v5
         with:
+          # Pushing upstream commits or tags that differ under .github/workflows/
+          # requires a PAT with workflows permission (GITHUB_TOKEN never has it).
+          # Falls back to github.token when DART_SYNC_TOKEN is not configured.
+          token: ${{ secrets.DART_SYNC_TOKEN || github.token }}
           fetch-depth: 0
           fetch-tags: true
           ref: Meta
